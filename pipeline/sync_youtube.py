@@ -31,8 +31,15 @@ def wib(ts: str | None) -> str:
 
 def main() -> int:
     files = sorted(OUT.glob("*/youtube.json"), key=lambda f: f.stat().st_mtime)
+
+    def _lokal(f) -> bool:  # channel lokal: video tersimpan di folder, tidak ada di YouTube
+        try:
+            return bool(json.loads(f.read_text()).get("lokal"))
+        except Exception:
+            return True
+    files = [f for f in files if not _lokal(f)]
     if not files:
-        print("Belum ada video yang diunggah.")
+        print("Belum ada video yang diunggah ke YouTube.")
         return 0
     data = {json.loads(f.read_text())["id"]: f for f in files}
     per_kanal: dict[str | None, list[str]] = {}  # video dibaca dengan token channel pemiliknya

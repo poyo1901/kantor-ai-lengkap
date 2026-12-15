@@ -1669,6 +1669,8 @@ class H(BaseHTTPRequestHandler):
                 return self.kirim(200, ubah_jadwal(parts[1], body))
             if parts == ["kanal", "hubungkan"]:
                 return self.kirim(200, akun.hubungkan())
+            if parts == ["kanal", "lokal"]:  # channel tanpa YouTube (perubahan pemilik)
+                return self.kirim(200, akun.buat_kanal_lokal(str(body.get("nama", ""))))
             if parts == ["instagram", "hubungkan"]:
                 return self.kirim(200, akun.hubungkan_instagram())
             if len(parts) == 3 and parts[0] == "instagram" and parts[2] == "putuskan" and parts[1].isdigit():

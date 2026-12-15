@@ -559,6 +559,17 @@ async function hubungkanKanal(setPesan: (s: string) => void) {
   } catch (e) { setPesan(`⚠️ ${(e as Error).message}`) }
 }
 
+// Channel tanpa YouTube (perubahan pemilik): video yang disetujui disimpan ke folder Desktop\Video Kantor AI.
+async function buatKanalLokal(setPesan: (s: string) => void) {
+  const nama = window.prompt('Nama channel baru (tanpa YouTube).\nVideo yang Bos setujui akan disimpan ke folder Desktop\\Video Kantor AI\\<nama channel>, lalu diunggah sendiri ke TikTok/Instagram/dll.')
+  if (!nama || !nama.trim()) return
+  try {
+    const r = await minta<{ id: string; pesan: string }>('/kanal/lokal', { nama: nama.trim() })
+    setPesan(`✅ ${r.pesan}`)
+    location.hash = `/kinerja/${r.id}/profil`
+  } catch (e) { setPesan(`⚠️ ${(e as Error).message}`) }
+}
+
 const Garis: React.FC<{ data?: [string, number][] | null; tinggi?: number; analitik?: Kanal['analitik'] }> = ({ data, tinggi = 34, analitik }) => {
   if (analitik) return <div className="pn-garis-kosong" style={{ height: tinggi }}>{analitik.url
     ? <a href={analitik.url} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()}>{analitik.pesan} — aktifkan ↗</a> : analitik.pesan}</div>
@@ -644,6 +655,11 @@ const DaftarKanal: React.FC = () => {
           <span className="pn-kanal-plus">＋</span>
           <b>Hubungkan channel</b>
           <span className="pn-redup">Login Google lalu pilih channel. Satu akun Google bisa punya beberapa channel (Brand Account).</span>
+        </button>
+        <button className="pn-kartu pn-kanal tambah" onClick={() => buatKanalLokal(setPesan)}>
+          <span className="pn-kanal-plus">＋</span>
+          <b>Channel tanpa YouTube</b>
+          <span className="pn-redup">Tim tetap membuat video; setelah disetujui, video + caption disimpan ke folder Desktop\Video Kantor AI untuk diunggah sendiri.</span>
         </button>
       </div>
     </div>
@@ -1221,6 +1237,7 @@ const HalKonektor: React.FC<{ bagian?: 'akun' | 'kunci' }> = ({ bagian = 'akun' 
           ))}
           <div className="pn-aksi">
             <button className="pn-tombol hijau" onClick={() => hubungkanKanal(setPesan)} disabled={!oauthSiap}>＋ Hubungkan channel</button>
+            <button className="pn-tombol" onClick={() => buatKanalLokal(setPesan)}>＋ Channel tanpa YouTube</button>
             {!oauthSiap && <span className="pn-redup kecil">Isi dulu "Google OAuth client (Web)" di <a href="#/kunci">Pengaturan → Kunci API</a>.</span>}
           </div>
           <p className="pn-redup kecil">Tambah channel lewat Hubungkan channel, cabut lewat Putuskan, ubah profil (aktif/jeda, jam produksi & tayang, niche, Instagram & Facebook) lewat Ubah profil.</p>

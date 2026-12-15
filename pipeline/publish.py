@@ -45,7 +45,8 @@ def kanal_utama() -> str | None:
     try:
         return json.loads((DIR / "channel.json").read_text())["id"]
     except Exception:
-        return next((d.name for d in sorted(KANAL.glob("*")) if (d / "token.json").is_file()), None)
+        return next((d.name for d in sorted(KANAL.glob("*"))
+                     if (d / "token.json").is_file() or (d / "lokal.json").is_file()), None)  # + channel lokal
 
 
 def jadikan_utama(kanal: str, judul: str = "?") -> None:
@@ -259,6 +260,18 @@ def publish_slug(slug: str, log=print) -> dict:
     out = OUTPUT / slug
     meta = json.loads((out / "publikasi.json").read_text(encoding="utf-8"))
     kanal = meta.get("kanal") or kanal_utama()
+    import lokal
+    if lokal.adalah_lokal(kanal):  # channel lokal: simpan ke folder, tidak diunggah ke YouTube
+        res = lokal.ekspor(slug, meta, kanal, log)
+        res["kanal"] = kanal
+        (out / "youtube.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+        for anak in meta.get("lanjutan", []):
+            lanjutkan(anak, res["url"], slug, log)
+        hist = konf.TIM / "yoga/catatan/riwayat-tayang.md"
+        with hist.open("a", encoding="utf-8") as f:
+            f.write(f"| {dt.date.today().isoformat()} | {lokal.judul(kanal)} | {meta['judul']} ({slug}) | - | - | "
+                    f"tersimpan di folder (tanpa YouTube): {res['berkas']} |\n")
+        return res
     if meta.get("unggah_setelah") and dt.date.today().isoformat() < meta["unggah_setelah"]:
         raise Ditunda(f"dijadwalkan diunggah mulai {meta['unggah_setelah']} (hemat kuota unggah)")
     res = upload(out / "video.mp4", meta, log, kanal)

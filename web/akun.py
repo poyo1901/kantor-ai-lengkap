@@ -383,7 +383,19 @@ def migrasi() -> None:
 
 
 def _ids() -> list[str]:
-    return [d.name for d in sorted((YT / "kanal").glob("*")) if (d / "token.json").is_file() and KANAL_RE.match(d.name)]
+    # channel lokal: berkas lokal.json menggantikan token.json (lihat pipeline/lokal.py)
+    return [d.name for d in sorted((YT / "kanal").glob("*"))
+            if ((d / "token.json").is_file() or (d / "lokal.json").is_file()) and KANAL_RE.match(d.name)]
+
+
+def buat_kanal_lokal(nama: str) -> dict:
+    """Channel tanpa YouTube (perubahan pemilik): video yang disetujui disimpan ke folder, tidak diunggah."""
+    import lokal
+    kid = lokal.buat(nama)
+    lupakan("kanal-daftar")
+    jurnal("Yoga", f"Channel tanpa YouTube '{lokal.judul(kid)}' dibuat Bos lewat panel web — video yang disetujui "
+                   f"disimpan ke {lokal.folder_video()}")
+    return {"ok": True, "id": kid, "pesan": f"Channel {lokal.judul(kid)} dibuat (tanpa YouTube). Isi profilnya lalu aktifkan."}
 
 
 def _produksi_per_video() -> dict[str, str]:
@@ -401,6 +413,12 @@ def _angka(d: dict) -> dict:
 
 def _live(kid: str) -> dict:
     pub = _publish()
+    if (YT / "kanal" / kid / "lokal.json").is_file():  # channel lokal: tanpa YouTube API
+        import lokal
+        info = rjson(YT / "kanal" / kid / "info.json", {}) or {}
+        return {"judul": info.get("judul"), "handle": "tanpa YouTube", "lokal": True, "statistik": {}, "views28": None,
+                "deskripsi": f"Channel tanpa YouTube — video yang disetujui disimpan ke {lokal.folder_video()}",
+                "analitik": {"pesan": "Channel tanpa YouTube: tidak ada statistik", "url": None}}
     try:
         s = pub.session(kid)
         it = (s.get("https://www.googleapis.com/youtube/v3/channels",

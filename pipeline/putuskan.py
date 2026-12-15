@@ -67,6 +67,11 @@ def unggah(slug: str) -> None:
         dc.say("yoga", f"Bos, unggahan **{slug}** gagal ({str(e)[:150]}). Videonya aman di VPS.")
         kc.jurnal("Yoga", f"GAGAL mengunggah {slug} ke YouTube: {str(e)[:200]}")
         return
+    if res.get("lokal"):  # channel lokal: tersimpan di folder, tidak diunggah
+        dc.say("yoga", f"✅ Video **{slug}** disimpan ke folder (tanpa YouTube): {res['berkas']}\n"
+                       f"Teks judul, caption & hashtag ada di berkas .txt di sebelahnya. Silakan diunggah sendiri, Bos 🙏")
+        kc.jurnal("Yoga", f"Video {slug} disetujui & disimpan ke folder (channel tanpa YouTube): {res['berkas']}")
+        return
     if res.get("publish_at"):
         t = dt.datetime.fromisoformat(res["publish_at"].replace("Z", "+00:00")).astimezone(konf.ZONA)
         note = f"terjadwal **tayang otomatis {t:%d %b %H.%M} {konf.ZONA_LABEL}** ✅"

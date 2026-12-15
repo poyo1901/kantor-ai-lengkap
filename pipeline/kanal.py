@@ -181,7 +181,9 @@ def _utama() -> str | None:
 
 
 def terhubung() -> list[str]:
-    return [d.name for d in sorted((YT / "kanal").glob("*")) if (d / "token.json").is_file() and ID_RE.match(d.name)]
+    # channel lokal: berkas lokal.json menggantikan token.json (lihat lokal.py)
+    return [d.name for d in sorted((YT / "kanal").glob("*"))
+            if ((d / "token.json").is_file() or (d / "lokal.json").is_file()) and ID_RE.match(d.name)]
 
 
 def _profil_awal(kid: str) -> dict:
