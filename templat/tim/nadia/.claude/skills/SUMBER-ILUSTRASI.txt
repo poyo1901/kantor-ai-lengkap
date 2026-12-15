@@ -1,0 +1,7 @@
+14 skill illustration-* dari https://github.com/MengTo/skills (folder agent-skills/illustration),
+commit 83a47fee32f0b6349bff1fede99257a5ef03dc93 (2026-10-06), diunduh 2026-10-14. Lisensi MIT — salinan di
+LICENSE-MengTo-illustration.txt (wajib ikut bila folder ini disalin).
+Perubahan: folder demo/ dan agents/ tidak disertakan (hanya pratinjau web & konfigurasi agen lain). Isi SKILL.md,
+references/, examples/, style.json, dan scripts/ tidak diubah.
+Audit: scripts/*.mjs hanya membaca/menulis file lokal dan menjalankan browser headless lokal (playwright-core) untuk
+render; tidak ada akses jaringan.

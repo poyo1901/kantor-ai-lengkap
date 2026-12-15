@@ -1,0 +1,8 @@
+{
+  "boss": {
+    "name": "{{SAPAAN}}",
+    "sprite": "Me-1",
+    "color": "#ff4444",
+    "emoji": "crown"
+  }
+}

@@ -1,0 +1,3 @@
+Skill resmi Remotion dari https://github.com/remotion-dev/skills (versi 4.0.535, diunduh 2026-10-13).
+Repo tidak mencantumkan lisensi; dipasang sesuai anjuran dokumentasi resmi Remotion (npx skills add remotion-dev/skills), tidak diubah dan tidak disebarkan ulang.
+Remotion sendiri memakai Remotion License (gratis untuk individu & tim kecil).

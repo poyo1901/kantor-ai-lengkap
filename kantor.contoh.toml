@@ -1,0 +1,29 @@
+# kantor.toml — pengaturan dasar Kantor AI.
+# Salin menjadi:  Windows  →  %USERPROFILE%\KantorAI\kantor.toml
+#                 Linux    →  ~/kantor.toml          (atau tunjuk lewat env KANTOR_KONFIG)
+# Baris yang dikosongkan/dihapus memakai nilai bawaan. Tanpa file ini, nilai bawaan = susunan VPS asli.
+
+mode = "lokal"                      # "lokal" (PC Windows) atau "server" (VPS Linux + systemd)
+
+[pemilik]
+nama = "Nama Anda"                  # dipakai karyawan saat menyapa: "Bos <nama>"
+# sapaan = "Bu Rina"                # bila ingin sapaan lain selain "Bos <nama>"
+discord_id = ""                     # ID akun Discord pemilik; kosong = Discord tidak dipakai
+
+[folder]
+data = "~/KantorAI"                 # semua data: ruang kerja tim, hasil video, kunci layanan
+# tim = "~/KantorAI/kantor-ai"      # (opsional) ruang kerja karyawan
+# output = "D:/VideoKantor"         # (opsional) hasil produksi — taruh di disk yang lega
+
+[program]
+# python = "C:/KantorAI/python/python.exe"   # bawaan: venv kantor-tools bila ada, kalau tidak Python yang menjalankan
+# claude = "~/.local/bin/claude.exe"         # bawaan: lokasi installer resmi Claude Code
+
+[jaringan]
+url_panel = "http://localhost:3333" # alamat panel (dipakai untuk tautan & login YouTube)
+port_panel = 3333
+port_api = 3500
+
+[waktu]
+zona = "Asia/Jakarta"               # Asia/Jakarta (WIB) · Asia/Makassar (WITA) · Asia/Jayapura (WIT)
+# label = "WIB"

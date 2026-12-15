@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kantor AI — Masuk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+  <link rel="stylesheet" href="/_gw/assets/login.css">
+  <link rel="icon" href="/_gw/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <img class="scene-office" src="/_gw/assets/office-night.webp" alt="" width="1200" height="896">
+    <div class="scene-shade"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <main class="layout">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span> SISTEM AKTIF · VPS JAKARTA</p>
+      <h1 id="hero-title" class="title">KANTOR<span class="title-accent">AI</span></h1>
+      <p class="tagline">Tim karyawan AI yang meriset, menulis, mengisi suara, dan mengedit YouTube Shorts — setiap hari, otomatis.<span class="cursor" aria-hidden="true">_</span></p>
+
+    </section>
+
+    <section class="panel" aria-labelledby="login-title">
+      <div class="window">
+        <div class="window-bar">
+          <span class="window-title" id="login-title">MASUK.EXE</span>
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <form class="window-body" method="post" action="/login" autocomplete="on" novalidate>
+          <p class="window-lead">Khusus pemilik kantor. Masuk untuk memantau karyawan secara langsung.</p>
+          {{ERROR_BLOCK}}
+          <div class="field">
+            <label for="username">NAMA PENGGUNA</label>
+            <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required {{ARIA_ERROR}}>
+          </div>
+          <div class="field">
+            <label for="password">KATA SANDI</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="12" {{ARIA_ERROR}}>
+          </div>
+          <button class="btn" type="submit">
+            <span>MASUK KANTOR</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h2v1h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1H9v1H8v1H7v1H5v-2h1v-1h1v-1h1V9h1V7H8V6H7V5H6V4H5z"/></svg>
+          </button>
+          <p class="window-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zm1 5v3h2V9z"/></svg> Koneksi terenkripsi · sesi 7 hari</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="extras" aria-label="Tim karyawan">
+      <ul class="crew" aria-label="Karyawan">
+        <li class="crew-card">
+          <svg class="crew-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v1h1v4h-1v1h-1v1H6V8H5V7H4V3h1V2h1zM6 3v4h4V3zm5 6h1v1h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1h1z"/></svg>
+          <span class="crew-role">RISET</span>
+          <span class="crew-desc">Cari topik &amp; tren</span>
+        </li>
+        <li class="crew-card">
+          <svg class="crew-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 1h2v1h1v2h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H6v1H3v-3h1v-1h1V9h1V8h1V7h1V6h1V5h1V4h1V3h1zM2 14h12v1H2z"/></svg>
+          <span class="crew-role">PENULIS</span>
+          <span class="crew-desc">Naskah 45 detik</span>
+        </li>
+        <li class="crew-card">
+          <svg class="crew-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 1h4v1h1v6h-1v1H6V8H5V2h1zM3 6h1v2h1v1h1v1h4V9h1V8h1V6h1v2h-1v2h-1v1H9v2h2v1H5v-1h2v-2H5v-1H4V8H3z"/></svg>
+          <span class="crew-role">SUARA</span>
+          <span class="crew-desc">Narasi Indonesia</span>
+        </li>
+        <li class="crew-card">
+          <svg class="crew-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v10H1zm1 1v8h12V4zm4 1h1v1h1v1h1v1H8v1H7v1H6zm-3 8h2v1H3zm8 0h2v1h-2z"/></svg>
+          <span class="crew-role">EDITOR</span>
+          <span class="crew-desc">Render 1080×1920</span>
+        </li>
+      </ul>
+
+      <div class="walkway" aria-hidden="true">
+        <img class="walker walker-1" src="/_gw/assets/sprite-manager.png" alt="" width="46" height="128">
+        <img class="walker walker-2" src="/_gw/assets/sprite-frontend.png" alt="" width="56" height="118">
+        <img class="walker walker-3" src="/_gw/assets/sprite-devops.png" alt="" width="52" height="120">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© Kantor AI</span>
+    <span class="footer-sep" aria-hidden="true">▪</span>
+    <span>Visual kantor: Claude-Office (MIT)</span>
+  </footer>
+</body>
+</html>

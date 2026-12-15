@@ -1,0 +1,11 @@
+# Paket Python Kantor AI (edisi pemasangan sendiri). Dipasang ke venv: python -m pip install -r requirements.txt
+edge-tts==7.3.1
+faster-whisper==1.2.1
+google-auth-oauthlib==1.5.0
+cryptography
+pillow
+pystray
+psutil
+tzdata
+discord.py
+aiohttp

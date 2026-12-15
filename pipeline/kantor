@@ -1,0 +1,4 @@
+#!/bin/sh
+# Perintah operasional kantor (untuk Raka). Lihat kantor_cli.py. Windows: kantor.cmd.
+PY="${KANTOR_PYTHON:-$HOME/kantor-tools/.venv/bin/python}"
+exec "$PY" "$(dirname "$(readlink -f "$0")")/kantor_cli.py" "$@"
