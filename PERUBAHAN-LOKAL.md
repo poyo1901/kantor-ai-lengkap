@@ -37,3 +37,47 @@ folder_video = "D:/Video Kantor AI"
 Riwayat lengkap ada di git folder ini: `git log`, dan `git diff HEAD~1` untuk melihat semua perubahannya.
 Commit pertama adalah versi asli. Untuk kembali ke versi asli: `git checkout <commit pertama> -- .`, lalu build ulang
 panel dan mulai ulang supervisor.
+
+---
+
+# Perubahan pemilik: AI konten dari Google Sheet (2026-12-15)
+
+Tujuan: brief konten di Google Sheet **"Content Pipeline - Riset Hook Caption"** dikerjakan otomatis setiap hari jam 07.00
+oleh 3 agen berurutan (prompt diambil dari tab `Prompt_Library`, jadi bisa diubah langsung di sheet):
+1. `riset_tren_naskah`: riset tren web/X lalu menulis naskah (satu-satunya agen yang boleh mencari di web)
+2. `spesialis_hook`: 3 pilihan hook 3 detik pertama
+3. `caption_seo`: caption, CTA, hashtag, judul & kata kunci SEO
+
+Brief berstatus `ready` dijalankan **sekali sehari** (statusnya tidak diubah; ganti ke `jeda` untuk berhenti). Hasil
+ditambahkan ke tab `Output` dengan status `draft`, dan salinannya disimpan di `%USERPROFILE%\KantorAI\kantor-output\konten-sheet\`.
+Claude yang dipakai adalah langganan yang sama dengan tim (model bawaan `sonnet`).
+
+## Pengaturan
+`%USERPROFILE%\KantorAI\kantor.toml`:
+```toml
+[konten_sheet]
+spreadsheet_id = "1A_9Ok1jiSU1lxv__1KWV0BUw9lVp27ya3h1choXz9Jo"
+# model = "sonnet"
+
+[jadwal]
+konten_sheet = "07:00"
+```
+Menulis ke sheet butuh **Apps Script** milik Bos: ikuti petunjuk di atas berkas `templat/konten-sheet/Kode.gs`, lalu
+simpan URL aplikasi web ke `%USERPROFILE%\KantorAI\.kantor-sheets\webapp.txt`. Tanpa itu, sheet hanya dibaca
+(sheet harus dibagikan "siapa saja yang punya link") dan hasil disimpan lokal saja.
+
+## Perintah
+```powershell
+cd pipeline
+python konten_sheet.py --cek      # baca sheet saja
+python konten_sheet.py --kering   # uji coba penuh, tidak menulis ke sheet
+python konten_sheet.py --paksa    # jalankan lagi walau hari ini sudah
+```
+Log jadwal: `%USERPROFILE%\KantorAI\kantor-output\` (berkas log `kantor-konten-sheet.log` dari supervisor).
+
+## Berkas yang diubah
+| Berkas | Perubahan |
+|---|---|
+| `pipeline/konten_sheet.py` | **baru**: baca sheet → 3 agen → tulis Output |
+| `templat/konten-sheet/Kode.gs` | **baru**: Apps Script penghubung sheet (dipasang Bos di Google Sheet) |
+| `pipeline/supervisor.py` | jadwal baru `kantor-konten-sheet` harian 07.00 (mulai ulang supervisor agar aktif) |
