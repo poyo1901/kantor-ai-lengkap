@@ -3,3 +3,20 @@ dist/
 __pycache__/
 *.pyc
 .sehat
+
+# Lingkungan Python & log
+venv/
+.venv/
+*.log
+
+# Kunci & rahasia — jangan pernah di-commit
+.env
+.env.*
+*.pem
+*.key
+client_secret*.json
+token.json
+credentials.json
+.kantor-*/
+webapp.txt
+kantor.toml
