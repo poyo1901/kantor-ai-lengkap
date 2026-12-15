@@ -95,6 +95,8 @@ def daftar_jadwal() -> list[Jadwal]:
         Jadwal("kantor-slot", "slot.py", "tiap_menit", "5", susul=4 * 60),  # jam produksi channel boleh mis. 16:05
         Jadwal("kantor-rencana", "rencana.py", "mingguan", j("rencana", "20:00"), hari=HARI.get(j("rencana_hari", "kam"), 3), susul=3 * 86400),
         Jadwal("kantor-sync-youtube", "sync_youtube.py", "tiap_n_jam", "2", hari=15, susul=0),  # hemat kuota YouTube API
+        # perubahan pemilik 2026-12-15: brief Google Sheet → riset, hook, caption (keluar cepat bila belum diatur)
+        Jadwal("kantor-konten-sheet", "konten_sheet.py", "harian", j("konten_sheet", "07:00"), susul=6 * 3600),
     ]
 
 
