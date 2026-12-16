@@ -81,3 +81,13 @@ Log jadwal: `%USERPROFILE%\KantorAI\kantor-output\` (berkas log `kantor-konten-s
 | `pipeline/konten_sheet.py` | **baru**: baca sheet → 3 agen → tulis Output |
 | `templat/konten-sheet/Kode.gs` | **baru**: Apps Script penghubung sheet (dipasang Bos di Google Sheet) |
 | `pipeline/supervisor.py` | jadwal baru `kantor-konten-sheet` harian 07.00 (mulai ulang supervisor agar aktif) |
+
+# Perbaikan: bot Discord di Windows
+
+Bot Discord (`discord/kantor_discord.py`) memakai alamat folder versi VPS (`~/kantor-pipeline`, `~/kantor-output`), jadi
+tombol ✅/❌ gagal di laptop Windows. Pengecekan "produksi sedang berjalan" juga memakai `os.kill(pid, 0)`, yang di
+Windows justru **mematikan** proses produksi.
+
+| Berkas | Perubahan |
+|---|---|
+| `discord/kantor_discord.py` | folder diambil dari kantor.toml (`konf.KODE`, `konf.OUTPUT`, `konf.TIM`); cek proses memakai `sistem.hidup()` |
