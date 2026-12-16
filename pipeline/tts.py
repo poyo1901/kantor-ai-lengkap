@@ -306,7 +306,7 @@ def upgrade_edge_tts() -> None:
 
 
 def ffmpeg(*args: str) -> str:
-    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", *args], capture_output=True, text=True)
+    p = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-y", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode != 0:
         raise RuntimeError(f"ffmpeg gagal: {p.stderr[-400:]}")
     return p.stderr
@@ -473,7 +473,7 @@ def make_narration(sentences: list[str], bayu_dir: Path, out_dir: Path, channel:
         tmp.replace(wav)
         final = loudnorm_json(ffmpeg("-i", str(wav), "-af", "loudnorm=print_format=json", "-f", "null", "-"))
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(wav)],
-                               capture_output=True, text=True).stdout.strip())
+                               capture_output=True, text=True, encoding="utf-8", errors="replace").stdout.strip())
 
     spans = []
     for si in range(len(sentences)):
@@ -495,8 +495,8 @@ def make_narration(sentences: list[str], bayu_dir: Path, out_dir: Path, channel:
         "kamus_dipakai": [k for k, _ in kamus if re.search(rf"(?<!\w){re.escape(k)}(?!\w)", " ".join(sentences))],
     }
     report["masalah"] = check_audio(report, dur_range)
-    (out_dir / "words.json").write_text(json.dumps({"words": display, "sentences": spans}, ensure_ascii=False, indent=1))
-    (out_dir / "audio-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    (out_dir / "words.json").write_text(json.dumps({"words": display, "sentences": spans}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out_dir / "audio-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     raw.unlink(missing_ok=True)
     return {"report": report, "words": display, "sentences": spans, "wav": wav}
 
