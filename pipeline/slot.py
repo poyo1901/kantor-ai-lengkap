@@ -140,7 +140,7 @@ def narasi(sb: dict, out: Path, bahasa: str) -> dict:
         return audio
     working("bayu", f"Narasi ({bahasa}) + timestamp kata")
     audio = make_narration(sb["naskah"], TEAM / "bayu", out, "default", dur_range=(35, 60), bahasa=bahasa)
-    (out / "naskah.sha").write_text(tu.sidik(sb))
+    (out / "naskah.sha").write_text(tu.sidik(sb), encoding="utf-8")
     dc.result("bayu", f"🎙️ Narasi: {sb['judul']}", "ok", "; ".join(audio["report"]["masalah"]) or "Semua butir lolos.",
               [("Durasi", f"{audio['report']['durasi_dtk']} dtk")], [audio["wav"]])
     done("bayu", f"Narasi {audio['report']['durasi_dtk']} dtk")
@@ -231,7 +231,7 @@ def paket(prof: dict, slug: str, sb: dict, qa: str, tgl: dt.date, saudara: list[
     if ikut_induk and qa == "LOLOS" and prof["jadwal"]["persetujuan"] == "ikut_induk" and \
             (p.load_json(OUT / ikut_induk / "keputusan.json") if (OUT / ikut_induk / "keputusan.json").is_file() else {}).get("keputusan") == "setuju":
         import publish
-        (out / "keputusan.json").write_text(json.dumps({"keputusan": "setuju", "lewat": "ikut ✅ induk"}))
+        (out / "keputusan.json").write_text(json.dumps({"keputusan": "setuju", "lewat": "ikut ✅ induk"}), encoding="utf-8")
         res = publish.publish_slug(slug, log)
         say("yoga", f"Raka, versi {prof['nama']} terjadwal ikut ✅ induk: {res.get('url')}")
         return
@@ -257,7 +257,7 @@ def produksi_kanal(prof: dict, tgl: dt.date) -> str | None:
     gaya = prof["konten"]["gaya_studio"]
     rc = rencana_hari(prof, tgl)
     (out / "run.json").write_text(json.dumps({"label": f"Produksi {prof['nama']} {tgl.isoformat()}", "topik": rc.get("Topik") or rc.get("Judul kerja"),
-                                              "fmt": f"studio-{gaya}", "kanal": prof["id"], "bahasa": prof["bahasa"]}, ensure_ascii=False))
+                                              "fmt": f"studio-{gaya}", "kanal": prof["id"], "bahasa": prof["bahasa"]}, ensure_ascii=False), encoding="utf-8")
     t0 = time.time()
     kendali.mulai_kerja(slug, "slot-service.log")
     log(f"===== {prof['nama']} {tgl} dimulai =====")
@@ -287,7 +287,7 @@ def produksi_kanal(prof: dict, tgl: dt.date) -> str | None:
             continue
         out_t.mkdir(exist_ok=True)
         (out_t / "run.json").write_text(json.dumps({"label": f"Turunan {tp['nama']} {tgl.isoformat()}", "topik": rc.get("Topik"), "fmt": f"studio-{gaya}",
-                                                    "induk": slug, "kanal": tp["id"], "bahasa": tp["bahasa"]}, ensure_ascii=False))
+                                                    "induk": slug, "kanal": tp["id"], "bahasa": tp["bahasa"]}, ensure_ascii=False), encoding="utf-8")
         t1 = time.time()
         kendali.selesai_kerja(slug)
         kendali.mulai_kerja(slug_t, "slot-service.log")

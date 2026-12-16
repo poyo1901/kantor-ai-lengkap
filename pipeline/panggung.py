@@ -173,7 +173,7 @@ export const SCENES: Record<string, React.FC<{{ dur: number }}>> = Object.fromEn
     pj = keluar.parent / f"{slug}-props.json"
     pj.write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
     komposisi = "CartoonLebar" if fmt == "16:9" else "Cartoon"
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", komposisi, str(keluar), "--props", str(pj), "--concurrency", "2",
+    subprocess.run([konf.NPX, "remotion", "render", "src/index.ts", komposisi, str(keluar), "--props", str(pj), "--concurrency", "2",
                     "--crf", "20", "--public-dir", str(pub), "--log", "error"], cwd=REMOTION, check=True, timeout=60 * 60)
     return keluar
 
