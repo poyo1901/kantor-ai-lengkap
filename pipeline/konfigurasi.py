@@ -86,6 +86,8 @@ if not os.environ.get("CLAUDE_BIN") and not nilai("program.claude") and not Path
     import shutil
     CLAUDE_BIN = shutil.which("claude") or CLAUDE_BIN  # dipasang di lokasi lain (mis. npm global)
 KANTOR_CLI = KODE / ("kantor.cmd" if WINDOWS else "kantor")
+# Windows: subprocess tanpa shell tidak menemukan "npx" (yang ada npx.cmd) → [WinError 2] saat render Remotion.
+NPX = "npx.cmd" if WINDOWS else "npx"
 
 # Token login Claude jangka panjang (`claude setup-token`, ±1 tahun) — lebih awet daripada login biasa (±sebulan).
 # Disimpan pemilik sendiri di berkas ini (izin 600); tidak pernah ditulis kode ini ke tempat lain.

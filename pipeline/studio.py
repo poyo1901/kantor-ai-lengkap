@@ -133,7 +133,7 @@ def kompilasi_model(proj: Path) -> str:
         if keluar.is_file() and keluar.stat().st_mtime >= f.stat().st_mtime:
             continue
         r = subprocess.run([str(FORMA), "eval", "--scene", "--no-strict", "--no-fs", "--out", str(keluar), str(f)],
-                           capture_output=True, text=True, timeout=120, cwd=proj)
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, cwd=proj)
         if r.returncode != 0 or not keluar.is_file():
             galat.append(f"model/{f.name}: {(r.stderr or r.stdout)[-900:]}")
     return "\n".join(galat)
@@ -145,14 +145,14 @@ def siapkan(slug: str, audio: dict) -> Path:
         shutil.rmtree(proj)
     proj.parent.mkdir(parents=True, exist_ok=True)
     r = subprocess.run(["node", str(SKILL / "scripts/new-project.js"), str(proj), "--format", "9:16"], capture_output=True,
-                       text=True, timeout=120, env=dict(os.environ, CHROME_PATH=CHROME or ""))
+                       text=True, encoding="utf-8", errors="replace", timeout=120, env=dict(os.environ, CHROME_PATH=CHROME or ""))
     if not (proj / "score.js").is_file():  # kode keluar ≠0 juga saat cek awal gagal; yang penting proyeknya jadi
         raise p.StageError("gagal menyiapkan proyek film: " + (r.stderr or r.stdout)[-400:])
     pasang_kit(proj)
     (proj / "assets").mkdir(exist_ok=True)
     (proj / "out").mkdir(exist_ok=True)
     shutil.copy(audio["wav"], proj / "assets/narasi.wav")
-    (proj / "out/voice.json").write_text(json.dumps(voice_json(audio["words"], audio["sentences"]), ensure_ascii=False))
+    (proj / "out/voice.json").write_text(json.dumps(voice_json(audio["words"], audio["sentences"]), ensure_ascii=False), encoding="utf-8")
     return proj
 
 
@@ -165,7 +165,7 @@ def chrome_pembungkus() -> str:
 
 def node(proj: Path, *args: str, timeout: int = 3600) -> subprocess.CompletedProcess:
     env = dict(os.environ, CHROME_PATH=chrome_pembungkus() if CHROME else "")
-    return subprocess.run(["node", *args], cwd=proj, capture_output=True, text=True, timeout=timeout, env=env)
+    return subprocess.run(["node", *args], cwd=proj, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, env=env)
 
 
 def render(proj: Path) -> tuple[Path | None, str]:
@@ -244,7 +244,7 @@ def uji(judul: str, gaya: str) -> int:
     slug = f"{p.TODAY}-uji-studio-{re.sub(r'[^a-z0-9]+', '-', judul.lower()).strip('-')[:40]}"
     out = OUT / slug
     out.mkdir(exist_ok=True)
-    (out / "run.json").write_text(json.dumps({"label": "Uji studio", "topik": judul, "fmt": "studio"}, ensure_ascii=False))
+    (out / "run.json").write_text(json.dumps({"label": "Uji studio", "topik": judul, "fmt": "studio"}, ensure_ascii=False), encoding="utf-8")
     sb_path = TEAM / "sekar/catatan/naskah" / f"{slug}.storyboard.json"
     t0 = time.time()
     say("raka", f"Tim, uji coba mesin animasi baru (Animation Studio, gaya {gaya}) untuk calon channel legenda: \"{judul}\".")
@@ -287,7 +287,7 @@ def adaptasi_studio(induk: str, slug: str, sb: dict, audio: dict) -> Path:
         shutil.rmtree(proj)
     shutil.copytree(src, proj, ignore=shutil.ignore_patterns("*.mp4", "frames*", "clip_*", "*.png"))
     shutil.copy(audio["wav"], proj / "assets/narasi.wav")
-    (proj / "out/voice.json").write_text(json.dumps(voice_json(audio["words"], audio["sentences"]), ensure_ascii=False))
+    (proj / "out/voice.json").write_text(json.dumps(voice_json(audio["words"], audio["sentences"]), ensure_ascii=False), encoding="utf-8")
     adegan = [{"id": s["id"], "mulai": round(audio["sentences"][s["kalimat"][0] - 1]["start"], 2),
                "selesai": round(audio["sentences"][s["kalimat"][-1] - 1]["end"], 2), "caption": s.get("caption")} for s in sb["scenes"]]
     rel = f"catatan/studio/{slug}"
@@ -339,8 +339,8 @@ def tayangkan_uji(slug: str, sb: dict, kanal_id: str, bahasa: str, catatan_kaki:
            "kanal": kanal_id, "catatan": "uji coba — dipublikasikan langsung atas perintah Bos"}
     (out / "publikasi.json").write_text(json.dumps(pub, ensure_ascii=False, indent=1), encoding="utf-8")
     meta = p.load_json(out / "run.json") if (out / "run.json").is_file() else {}
-    (out / "run.json").write_text(json.dumps(dict(meta, kanal=kanal_id, bahasa=bahasa), ensure_ascii=False))
-    (out / "keputusan.json").write_text(json.dumps({"keputusan": "setuju", "lewat": "uji coba (perintah Bos: langsung publish)"}))
+    (out / "run.json").write_text(json.dumps(dict(meta, kanal=kanal_id, bahasa=bahasa), ensure_ascii=False), encoding="utf-8")
+    (out / "keputusan.json").write_text(json.dumps({"keputusan": "setuju", "lewat": "uji coba (perintah Bos: langsung publish)"}), encoding="utf-8")
     working("yoga", f"Mengunggah uji coba ke YouTube ({bahasa})")
     res = publish.publish_slug(slug, log)
     done("yoga", f"Terunggah: {res.get('url')} ({res.get('status')})")
@@ -362,7 +362,7 @@ def uji_pasangan(judul: str, gaya: str, kanal_id: str, kanal_en: str) -> int:
     slug_en = f"{slug}-{prof_en['bahasa']}"
     out_en = OUT / slug_en
     out_en.mkdir(exist_ok=True)
-    (out_en / "run.json").write_text(json.dumps({"label": "Uji studio", "topik": judul, "fmt": "studio", "induk": slug}, ensure_ascii=False))
+    (out_en / "run.json").write_text(json.dumps({"label": "Uji studio", "topik": judul, "fmt": "studio", "induk": slug}, ensure_ascii=False), encoding="utf-8")
     sb_path = TEAM / "sekar/catatan/naskah" / f"{slug}.{prof_en['bahasa']}.storyboard.json"
     sb_en = tu.naskah(slug, prof_en, sb, sb_path)
     sb_en["bahasa"] = prof_en["bahasa"]

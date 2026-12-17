@@ -31,6 +31,7 @@ SERVER = os.environ.get("OFFICE_SERVER", "http://127.0.0.1:3334")
 WS_URL = os.environ.get("OFFICE_WS", "ws://127.0.0.1:3334/ws")
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+import sistem as _sistem
 import konfigurasi as _konf  # identitas pemilik & alamat panel dari kantor.toml milik pembeli
 BOSS_NAME = os.environ.get("BOSS_NAME") or _konf.SAPAAN
 OWNER_ID = int(os.environ.get("DISCORD_OWNER_ID") or _konf.DISCORD_PEMILIK or 0)
@@ -41,10 +42,10 @@ POLL_SECONDS = 2.0
 
 # Persetujuan video (tombol ✅/❌ dari pipeline produksi, custom_id `kantor:ok|no:<slug>`)
 PIPE_PYTHON = Path(_konf.PYTHON)
-PIPE_SCRIPT = Path.home() / "kantor-pipeline/produksi.py"
-OUTPUT_DIR = Path.home() / "kantor-output"
+PIPE_SCRIPT = _konf.KODE / "produksi.py"          # dari kantor.toml: benar di Windows maupun VPS
+OUTPUT_DIR = _konf.OUTPUT
 PIPE_LOCK = OUTPUT_DIR / ".produksi.lock"
-APPROVAL_LOG = Path.home() / "kantor-ai/yoga/catatan/persetujuan.md"
+APPROVAL_LOG = _konf.TIM / "yoga" / "catatan" / "persetujuan.md"
 SLUG_RE = re.compile(r"^[a-z0-9-]{1,80}$")
 
 CATEGORY_MAIN = "KANTOR AI"
@@ -112,9 +113,8 @@ def jurnal(nama: str, teks: str) -> None:
 
 def pipeline_running() -> bool:
     try:
-        os.kill(int(PIPE_LOCK.read_text()), 0)
-        return True
-    except (FileNotFoundError, ValueError, ProcessLookupError, PermissionError):
+        return _sistem.hidup(int(PIPE_LOCK.read_text().split()[0]))  # bukan os.kill: di Windows itu MEMATIKAN proses
+    except (FileNotFoundError, ValueError, IndexError):
         return False
 
 

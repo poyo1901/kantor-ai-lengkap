@@ -164,7 +164,7 @@ def render(induk: str, slug: str, sb: dict, audio: dict, out: Path) -> dict:
     (out / "audio-extra.json").write_text(json.dumps(extra, ensure_ascii=False, indent=1))
     video = out / "video.mp4"
     t0 = time.time()
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Cartoon", str(video), "--props", str(out / "props.json"),
+    subprocess.run([konf.NPX, "remotion", "render", "src/index.ts", "Cartoon", str(video), "--props", str(out / "props.json"),
                     "--concurrency", "2", "--crf", "20", "--public-dir", str(pub), "--log", "error"],
                    cwd=REMOTION, check=True, timeout=40 * 60)
     info = p.ffprobe(video)

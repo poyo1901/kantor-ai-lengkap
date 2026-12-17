@@ -610,7 +610,7 @@ def render_video(run: Run) -> None:
     (run.out / "props.json").write_text(json.dumps(props, ensure_ascii=False))
     video = run.out / "video.mp4"
     t0 = time.time()
-    subprocess.run(["npx", "remotion", "render", "src/index.ts", "Cartoon" if run.kartun else "Short", str(video), "--props", str(run.out / "props.json"),
+    subprocess.run([konf.NPX, "remotion", "render", "src/index.ts", "Cartoon" if run.kartun else "Short", str(video), "--props", str(run.out / "props.json"),
                     "--concurrency", "2", "--crf", "20", "--public-dir", str(pub), "--log", "error"],
                    cwd=REMOTION, check=True, timeout=40 * 60)
     info = ffprobe(video)
@@ -653,7 +653,7 @@ def render_card(run: Run) -> None:
             "footer": "Versi videonya ada di YouTube Shorts", "theme": THEME, "channelName": CHANNEL_NAME}
     (run.out / "card.json").write_text(json.dumps(card, ensure_ascii=False))
     png = run.out / "threads.png"
-    subprocess.run(["npx", "remotion", "still", "src/index.ts", "ThreadsCard", str(png), "--props", str(run.out / "card.json"),
+    subprocess.run([konf.NPX, "remotion", "still", "src/index.ts", "ThreadsCard", str(png), "--props", str(run.out / "card.json"),
                     "--log", "error"], cwd=REMOTION, check=True, timeout=10 * 60)
     fdir = TEAM / "nadia/catatan/render" / run.slug
     fdir.mkdir(parents=True, exist_ok=True)
@@ -740,6 +740,7 @@ def write_episode_index() -> None:
     lines += [f"import {{ SCENES as E{i} }} from './{e}'" for i, e in enumerate(eps)]
     lines += ["", "export const EPISODES: Record<string, Record<string, React.FC<{ dur: number }>>> = {"]
     lines += [f"  '{e}': E{i}," for i, e in enumerate(eps)] + ["}", ""]
+    EPISODES_DIR.mkdir(parents=True, exist_ok=True)  # folder kosong tidak ikut paket/git pada pemasangan baru
     (EPISODES_DIR / "index.ts").write_text("\n".join(lines), encoding="utf-8")
 
 
@@ -762,7 +763,7 @@ def install_episode(run: Run) -> list[str]:
     dst = EPISODES_DIR / f"{run.slug}.tsx"
     dst.write_text(code, encoding="utf-8")
     write_episode_index()
-    p = subprocess.run(["npx", "tsc", "--noEmit", "-p", "."], cwd=REMOTION, capture_output=True, text=True, timeout=300)
+    p = subprocess.run([konf.NPX, "tsc", "--noEmit", "-p", "."], cwd=REMOTION, capture_output=True, text=True, timeout=300)
     if p.returncode != 0:
         out = [ln.replace(f"src/cartoon/episodes/{run.slug}.tsx", "episode.tsx") for ln in (p.stdout + p.stderr).splitlines() if ln.strip()]
         uninstall_episode(run)
@@ -785,7 +786,7 @@ def render_stills(run: Run) -> list[Path]:
         a = run.audio["sentences"][sc["kalimat"][0] - 1]["start"]
         b = run.audio["sentences"][sc["kalimat"][-1] - 1]["end"]
         f = run.render_dir / f"adegan-{i}.jpg"
-        subprocess.run(["npx", "remotion", "still", "src/index.ts", "Cartoon", str(f), "--frame", str(int((a + b) / 2 * 30)),
+        subprocess.run([konf.NPX, "remotion", "still", "src/index.ts", "Cartoon", str(f), "--frame", str(int((a + b) / 2 * 30)),
                         "--image-format", "jpeg", "--scale", "0.5", "--props", str(run.out / "props.json"),
                         "--public-dir", str(pub), "--log", "error"], cwd=REMOTION, check=True, timeout=300)
         files.append(f)
